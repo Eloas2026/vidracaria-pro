@@ -1,0 +1,1 @@
+const C="vidracaria-v1";self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(["./","./index.html","./estilo.css","./app.js","./manifest.json","./icone.png"]))));self.addEventListener("fetch",e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));

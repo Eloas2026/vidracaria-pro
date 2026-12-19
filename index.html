@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Eloas Vidracaria Pro Mobile</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icone.png">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>
+    <div><h1 id="hdr-empresa">ELOA'S VIDRACARIA PRO</h1><span id="hdr-slogan">Orcamentos Sob Medida (m2)</span></div>
+    <button id="btn-instalar" class="btn-azul" style="display:none;padding:6px 10px;border:none;border-radius:8px;color:#fff;font-size:11px;font-weight:700;">Instalar App</button>
+  </header>
+  <div class="container">
+    <section id="aba-orcamento" class="aba ativa">
+      <div class="card">
+        <h2>Novo Orcamento Sob Medida</h2>
+        <label>Cliente</label><select id="orc-cliente"></select>
+        <div class="grid-2">
+          <div><label>Prazo Entrega</label><input type="text" id="orc-prazo" value="10 dias uteis"></div>
+          <div><label>Status</label><select id="orc-status"><option>ORCAMENTO</option><option>APROVADO / PRODUCAO</option><option>INSTALADO</option></select></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Calculadora de Medidas (m2)</h2>
+        <label>Vidro / Aluminio / Ferragem</label><select id="calc-material" onchange="aoSelecionarMaterial()"></select>
+        <div class="grid-3">
+          <div><label>Largura (m)</label><input type="tel" id="calc-larg" value="0,00" oninput="mascaraMedida(this);atualizarPreview()"></div>
+          <div><label>Altura (m)</label><input type="tel" id="calc-alt" value="0,00" oninput="mascaraMedida(this);atualizarPreview()"></div>
+          <div><label>Qtd.</label><input type="tel" id="calc-qtd" value="1" oninput="this.value=this.value.replace(/\D/g,'');atualizarPreview()"></div>
+        </div>
+        <label>Preco Unitario / m2 (R$)</label><input type="tel" id="calc-unit" value="0,00" oninput="mascaraMoeda(this);atualizarPreview()">
+        <div class="preview-box" id="calc-preview">0,00 m2 | R$ 0,00</div>
+        <button class="btn btn-azul" onclick="adicionarItem()">+ ADICIONAR ITEM</button>
+      </div>
+      <div class="card">
+        <h2>Itens do Pedido</h2>
+        <div id="lista-itens"></div>
+        <div class="total-bar" id="orc-total">TOTAL: R$ 0,00</div>
+        <button class="btn btn-verde" onclick="salvarOrcamento()">SALVAR PEDIDO</button>
+        <button class="btn btn-verde" style="background:#15803D;" onclick="enviarWhatsApp()">ENVIAR NO WHATSAPP</button>
+        <button class="btn btn-cinza" onclick="window.print()">IMPRIMIR / PDF</button>
+        <button class="btn btn-vermelho" onclick="limparOrcamento()">NOVO ORCAMENTO</button>
+      </div>
+    </section>
+    <section id="aba-pedidos" class="aba"><div class="card"><h2>Pedidos Salvos</h2><div id="lista-pedidos"></div></div></section>
+    <section id="aba-clientes" class="aba">
+      <div class="card">
+        <h2>Cadastrar Cliente</h2>
+        <label>Nome *</label><input type="text" id="cli-nome">
+        <label>CPF / CNPJ</label><input type="tel" id="cli-doc" oninput="mascaraDoc(this)">
+        <label>WhatsApp</label><input type="tel" id="cli-tel" oninput="mascaraTel(this)">
+        <label>Endereco</label><input type="text" id="cli-end">
+        <button class="btn btn-verde" onclick="salvarCliente()">SALVAR CLIENTE</button>
+      </div>
+      <div class="card"><h2>Clientes</h2><div id="lista-clientes"></div></div>
+    </section>
+    <section id="aba-materiais" class="aba">
+      <div class="card">
+        <h2>Cadastrar Vidro / Ferragem</h2>
+        <label>Descricao *</label><input type="text" id="mat-desc">
+        <div class="grid-2">
+          <div><label>Unidade</label><select id="mat-un"><option>m2</option><option>Metro Linear</option><option>Unidade</option><option>Kit</option></select></div>
+          <div><label>Preco (R$)</label><input type="tel" id="mat-preco" value="0,00" oninput="mascaraMoeda(this)"></div>
+        </div>
+        <button class="btn btn-verde" onclick="salvarMaterial()">SALVAR MATERIAL</button>
+      </div>
+      <div class="card"><h2>Tabela de Precos</h2><div id="lista-materiais"></div></div>
+    </section>
+    <section id="aba-empresa" class="aba">
+      <div class="card">
+        <h2>Minha Vidracaria</h2>
+        <label>Nome Fantasia</label><input type="text" id="emp-nome">
+        <label>Slogan</label><input type="text" id="emp-slogan">
+        <label>Chave PIX</label><input type="text" id="emp-pix">
+        <button class="btn btn-azul" onclick="salvarEmpresa()">SALVAR DADOS</button>
+      </div>
+    </section>
+  </div>
+  <nav class="nav-bottom">
+    <button class="nav-btn ativo" onclick="trocarAba('orcamento',this)"><span>Or?ar m?</span></button>
+    <button class="nav-btn" onclick="trocarAba('pedidos',this)"><span>Pedidos</span></button>
+    <button class="nav-btn" onclick="trocarAba('clientes',this)"><span>Clientes</span></button>
+    <button class="nav-btn" onclick="trocarAba('materiais',this)"><span>Vidros</span></button>
+    <button class="nav-btn" onclick="trocarAba('empresa',this)"><span>Empresa</span></button>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>
